@@ -1,0 +1,146 @@
+---
+title: Changelog
+description: Track the evolution of Codnestx with detailed release notes and updates.
+---
+
+## Recent Releases
+
+Codnestx evolves rapidly to deliver robust IT solutions. Review the latest updates below to stay current with new features, improvements, and fixes. Each release includes detailed changelogs to help you upgrade smoothly.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time monitoring dashboard for IT infrastructure.
+- Introduced automated alerting for system downtime.
+
+## Improvements
+
+- Enhanced API rate limiting to handle `<1000` requests per minute.
+- Optimized database queries for `>50%` faster response times.
+
+## Bug Fixes
+
+- Fixed authentication token refresh issues in mobile clients.
+- Resolved configuration sync errors during high-load scenarios.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["bugfix", "security"]}>
+
+## Security Updates
+
+- Patched vulnerabilities in OAuth 2.0 flow (CVE-2024-XXXX).
+- Enforced stricter validation on user input fields.
+
+## Bug Fixes
+
+- Corrected dashboard widget rendering on Safari browsers.
+- Fixed export functionality for CSV reports exceeding `1MB`.
+
+## Improvements
+
+- Reduced bundle size by `20%` for faster client-side loading.
+
+</Update>
+
+<Update label="2024-08-05" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core IT asset management with inventory tracking.
+- User authentication via JWT tokens.
+- Basic reporting and analytics.
+
+## Breaking Changes
+
+- Updated config format from XML to JSON.
+
+</Update>
+
+<Callout kind="info">
+Upgrade to the latest version for security patches and performance gains. Check your current version with `codnestx --version`.
+</Callout>
+
+## Upcoming Features
+
+Stay ahead with these planned enhancements.
+
+<Columns cols={2}>
+  <Card title="AI-Powered Insights" icon="zap" href="/docs/ai-insights">
+    Predictive analytics for IT maintenance.
+  </Card>
+  <Card title="Multi-Cloud Support" icon="cloud" href="/docs/multi-cloud">
+    Seamless integration with AWS, Azure, and GCP.
+  </Card>
+  <Card title="Advanced Automation" icon="settings" href="/docs/automation">
+    Workflow builders for custom scripts.
+  </Card>
+</Columns>
+
+## Migration Guide
+
+Follow these steps to migrate between versions. Test in a staging environment first.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Export your configurations and assets.
+
+    ```bash
+    codnestx export --output=backup.json
+    ```
+  </Step>
+  <Step title="Update Package" icon="download">
+    Install the latest version based on your platform.
+  </Step>
+  <Step title="Run Migrations" icon="play">
+    <Tabs>
+      <Tab title="npm" icon="package">
+        ```bash
+        npm update codnestx@latest
+        codnestx migrate
+        ```
+      </Tab>
+      <Tab title="Docker" icon="docker">
+        ```bash
+        docker pull codnestx:latest
+        docker run codnestx:latest migrate
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Verify Setup" icon="check-circle">
+    Test key endpoints.
+
+    <CodeGroup tabs="cURL,JavaScript">
+      ```bash
+      curl -H "Authorization: Bearer YOUR_TOKEN" https://api.codnestx.com/health
+      ```
+      ```javascript
+      const response = await fetch('https://api.codnestx.com/health', {
+        headers: { Authorization: `Bearer ${YOUR_TOKEN}` }
+      });
+      console.log(await response.json());
+      ```
+    </CodeGroup>
+  </Step>
+</Steps>
+
+<Expandable title="Detailed Breaking Changes" default-open="false">
+For v1.0 to v1.1 migration, update your config files:
+
+````json
+{
+  "api": {
+    "baseUrl": "https://api.codnestx.com",
+    "key": "YOUR_API_KEY"
+  }
+}
+````
+
+Review all deprecated fields in the API reference.
+</Expandable>
+
+<Callout kind="tip">
+Subscribe to our RSS feed for instant changelog notifications.
+</Callout>

@@ -1,0 +1,158 @@
+---
+title: Core Concepts
+description: Understand the fundamental building blocks and features of Codnestx to build effective IT solutions.
+---
+
+## Platform Architecture
+
+Codnestx follows a modular architecture designed for flexibility in IT solutions. You interact with the platform through a layered system: client applications connect to the API gateway, which routes requests to microservices handling core logic, and persists data in scalable storage backends.
+
+```mermaid
+graph TD
+    A[Client Apps] --> B[API Gateway]
+    B --> C[User Service]
+    B --> D[Data Service]
+    B --> E[Analytics Service]
+    C --> F[Database]
+    D --> F
+    E --> G[Cache Layer]
+    F --> G
+```
+
+This design ensures high availability and easy scaling. The API gateway handles authentication and rate limiting, while services communicate via asynchronous queues for resilience.
+
+## Key Features Overview
+
+Codnestx provides essential tools for modern IT workflows. Explore the core capabilities below.
+
+<Columns cols={3}>
+  <Card title="Modular Microservices" icon="layers" href="/docs/microservices">
+    Deploy independent services that scale individually. Integrate seamlessly with your existing stack.
+  </Card>
+  <Card title="Real-Time Analytics" icon="bar-chart-3" href="/docs/analytics">
+    Monitor performance with live dashboards. Gain insights into usage patterns instantly.
+  </Card>
+  <Card title="Secure Data Pipelines" icon="shield" href="/docs/pipelines">
+    Automate ETL processes with built-in encryption. Ensure compliance with industry standards.
+  </Card>
+</Columns>
+
+## Data Management Principles
+
+Codnestx supports multiple data strategies to fit your IT needs. Choose relational databases for structured data or NoSQL for flexible schemas.
+
+<Tabs>
+  <Tab title="Relational (SQL)" icon="database">
+    Use SQL for transactions requiring ACID compliance.
+
+    <CodeGroup tabs="PostgreSQL,MySQL">
+```sql
+-- Create users table
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO users (email) VALUES ('user@example.com');
+```
+```sql
+-- MySQL equivalent
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO users (email) VALUES ('user@example.com');
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="NoSQL (Document)" icon="database-zap">
+    Store JSON documents for rapid iteration.
+
+    <CodeGroup tabs="MongoDB,Cassandra">
+```javascript
+// MongoDB insert
+db.users.insertOne({
+  email: "user@example.com",
+  profile: { name: "John Doe" },
+  createdAt: new Date()
+});
+```
+```javascript
+// Cassandra CQL
+CREATE TABLE users (
+  email TEXT PRIMARY KEY,
+  profile MAP<TEXT, TEXT>,
+  created_at TIMESTAMP
+);
+
+INSERT INTO users (email, profile) VALUES ('user@example.com', {'name': 'John Doe'});
+```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Start with relational for financial data; switch to NoSQL as schemas evolve.
+</Callout>
+
+## Scalability and Performance
+
+Scale Codnestx effortlessly by following these steps. Focus on horizontal scaling and caching to handle growing loads.
+
+<Steps>
+  <Step title="Enable Auto-Scaling" icon="settings">
+    Configure cluster autoscaler in your cloud provider.
+
+    ```yaml
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    metadata:
+      name: codnestx-api
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: codnestx-api
+      minReplicas: 3
+      maxReplicas: 20
+      metrics:
+      - type: Resource
+        resource:
+          name: cpu
+          target:
+            type: Utilization
+            averageUtilization: 50
+    ```
+  </Step>
+  <Step title="Add Caching Layer" icon="database">
+    Integrate Redis for hot data.
+
+    ```javascript
+    import Redis from 'ioredis';
+
+    const redis = new Redis();
+    await redis.set('user:123', JSON.stringify(userData), 'EX', 3600);
+    const cached = await redis.get('user:123');
+    ```
+  </Step>
+  <Step title="Monitor and Optimize" icon="activity">
+    Use built-in metrics to identify bottlenecks. Aim for `<100ms` response times.
+  </Step>
+</Steps>
+
+<ExpandableGroup>
+  <Expandable title="Advanced Performance Tuning" default-open="false">
+    Fine-tune database indexes and connection pools. For high-traffic apps, enable query caching with `{cache: true}` in service configs.
+
+    | Optimization | Benefit | Example Command |
+    |--------------|---------|-----------------|
+    | Index on email | Faster lookups | `CREATE INDEX idx_email ON users(email);` |
+    | Connection pooling | Reduced overhead | `poolSize=20` in config |
+    | Read replicas | Distribute load | Deploy 3 replicas |
+  </Expandable>
+</ExpandableGroup>
+
+These concepts form the foundation for building robust IT solutions with Codnestx. Master them to deploy production-ready applications efficiently.

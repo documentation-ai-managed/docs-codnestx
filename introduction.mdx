@@ -1,0 +1,109 @@
+---
+title: Welcome to Codnestx
+description: An overview of Codnestx, a comprehensive IT solution designed to streamline business operations and enhance digital infrastructure.
+---
+
+## Overview
+
+Codnestx provides a unified IT solution that integrates cloud services, automation tools, and analytics to optimize your business workflows. You gain access to scalable infrastructure, real-time monitoring, and secure data management without managing complex setups. Deploy applications faster, reduce downtime, and scale effortlessly with Codnestx's intuitive platform.
+
+<Callout kind="info">
+  Codnestx supports teams of all sizes, from startups to enterprises, with flexible pricing and seamless integrations.
+</Callout>
+
+## Key Benefits
+
+Codnestx delivers measurable improvements in performance and efficiency. Choose from these core advantages to transform your operations.
+
+<Columns cols={3}>
+  <Card title="Lightning Fast Deployment" icon="zap" href="/docs/deployment">
+    Launch applications in minutes using automated CI/CD pipelines. No more waiting for manual approvals.
+  </Card>
+  <Card title="Enterprise-Grade Security" icon="shield" href="/docs/security">
+    Protect your data with end-to-end encryption, compliance certifications, and threat detection.
+  </Card>
+  <Card title="Cost Optimization" icon="trending-down" href="/docs/pricing">
+    Pay only for what you use with intelligent resource scaling and detailed usage analytics.
+  </Card>
+</Columns>
+
+## Common Use Cases
+
+Tailor Codnestx to your industry needs. Explore these scenarios to see how it fits your workflow.
+
+<Tabs>
+  <Tab title="E-commerce" icon="shopping-cart">
+    Manage high-traffic sales events with auto-scaling servers and inventory syncing. Integrate with platforms like Shopify for real-time order processing.
+  </Tab>
+  <Tab title="Enterprise IT" icon="building">
+    Centralize legacy system migrations and hybrid cloud setups. Monitor thousands of endpoints with unified dashboards.
+  </Tab>
+  <Tab title="SaaS Startups" icon="rocket">
+    Build and iterate MVPs quickly. Use serverless functions for backend logic without infrastructure overhead.
+  </Tab>
+</Tabs>
+
+## Get Started in Minutes
+
+Follow these steps to set up Codnestx and deploy your first project.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at [https://app.codnestx.com](https://app.codnestx.com) and verify your email. Generate your API key from the dashboard.
+  </Step>
+  <Step title="Install SDK" icon="download">
+    Add the Codnestx SDK to your project for easy integration.
+
+    <CodeGroup tabs="Node.js,Python">
+      ```javascript
+      npm install @codnestx/sdk
+      ```
+      ```python
+      pip install codnestx-sdk
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Configure and Deploy" icon="play">
+    Initialize the client with your key and deploy.
+
+    ```javascript
+    import { CodnestxClient } from '@codnestx/sdk';
+
+    const client = new CodnestxClient({
+      apiKey: 'YOUR_API_KEY',
+      region: 'us-east-1'
+    });
+
+    await client.deploy('my-app');
+    ```
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Test in sandbox mode first by setting `sandbox: true` in your config to avoid production charges.
+</Callout>
+
+## Resources and Support
+
+Access comprehensive materials to accelerate your success with Codnestx.
+
+<ExpandableGroup>
+  <Expandable title="Documentation" default-open="true">
+    Dive into guides covering APIs, SDKs, and advanced configurations. Start with the [API Reference](/docs/api).
+  </Expandable>
+  <Expandable title="Community Forum">
+    Join discussions, ask questions, and share solutions on our forum at [forum.codnestx.com](https://forum.codnestx.com).
+  </Expandable>
+  <Expandable title="Premium Support">
+    Enterprise plans include 24/7 support with SLAs under `2h` response time. Contact support@codnestx.com.
+  </Expandable>
+</ExpandableGroup>
+
+<Columns cols={2}>
+  <Card title="API Reference" icon="code" href="/docs/api">
+    Explore endpoints and SDK methods.
+  </Card>
+  <Card title="Pricing Plans" icon="dollar-sign" href="/docs/pricing">
+    Find the right plan for your needs.
+  </Card>
+</Columns>
